@@ -1,0 +1,182 @@
+:root {
+  --bg: #0f1115;
+  --panel: #161a22;
+  --panel-strong: #1d2330;
+  --border: #2a3142;
+  --text: #e6e9ef;
+  --muted: #9aa3b2;
+  --accent: #6aa8ff;
+  --accent-strong: #8ec0ff;
+  --danger: #ff7676;
+  --warning: #f0c674;
+  --ok: #6dd58c;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+  min-height: 100vh;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 { margin: 0; font-size: 18px; letter-spacing: 0.2px; }
+.subtitle { color: var(--muted); font-size: 12px; }
+
+.badge {
+  margin-left: auto;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-idle { background: #2a3142; color: var(--muted); }
+.badge-connecting { background: #3a3a14; color: var(--warning); }
+.badge-authorizing { background: #3a2a14; color: var(--warning); }
+.badge-connected { background: #14392a; color: var(--ok); }
+.badge-closed { background: #3a1414; color: var(--danger); }
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.device-info { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+
+button {
+  background: var(--panel-strong);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.1s ease, border-color 0.1s ease;
+}
+button:hover:not(:disabled) { background: #232a3a; border-color: #364056; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary { border-color: var(--accent); color: var(--accent-strong); }
+button.danger { border-color: var(--danger); color: var(--danger); }
+button.warning { border-color: var(--warning); color: var(--warning); }
+button.ok { border-color: var(--ok); color: var(--ok); }
+
+input[type="search"], input[type="text"] {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  min-width: 280px;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.packages .controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+#pkg-table {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.pkg-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.pkg-row:last-child { border-bottom: none; }
+.pkg-row.disabled .pkg-name { color: var(--muted); text-decoration: line-through; }
+.pkg-row.system .pkg-meta { color: var(--warning); }
+
+.pkg-name { font-family: var(--mono); font-size: 13px; word-break: break-all; }
+.pkg-meta { font-size: 11px; color: var(--muted); }
+.pkg-actions { display: flex; gap: 6px; }
+.pkg-actions button { padding: 4px 10px; font-size: 12px; }
+
+.logs h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#log {
+  background: #0a0c11;
+  color: #cfd6e2;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow: auto;
+  margin: 0;
+}
+
+.log-line.ok { color: var(--ok); }
+.log-line.warn { color: var(--warning); }
+.log-line.err { color: var(--danger); }
+.log-line.dim { color: var(--muted); }
+
+.legal {
+  color: var(--muted);
+  font-size: 11px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.empty-state {
+  padding: 24px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}

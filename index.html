@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" />
+    <title>webadb-secure — auditable ADB over WebUSB</title>
+  </head>
+  <body>
+    <main id="app" aria-busy="false">
+      <header class="topbar">
+        <h1>webadb-secure</h1>
+        <span class="subtitle">Auditable ADB / WebUSB client</span>
+        <span id="conn-state" class="badge badge-idle">disconnected</span>
+      </header>
+
+      <section class="connection">
+        <button id="btn-pick" type="button">Connect device</button>
+        <button id="btn-disconnect" type="button" disabled>Disconnect</button>
+        <span id="device-info" class="device-info"></span>
+      </section>
+
+      <section class="packages" hidden>
+        <div class="controls">
+          <input id="pkg-filter" type="search" placeholder="Filter packages…" autocomplete="off" />
+          <button id="btn-refresh" type="button">Refresh</button>
+          <label class="switch">
+            <input id="show-system" type="checkbox" /> Show system packages
+          </label>
+        </div>
+        <div id="pkg-table" role="region" aria-label="Installed packages"></div>
+      </section>
+
+      <section class="logs">
+        <h2>Activity</h2>
+        <pre id="log" aria-live="polite"></pre>
+      </section>
+
+      <footer class="legal">
+        Private key stored in IndexedDB on this origin only. Open the dev tools
+        Storage tab to inspect or clear it.
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
